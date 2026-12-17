@@ -6,6 +6,7 @@ Adds often used features for Game Developers into the header bar. Tiny, zero dep
 * Quick Import / Export
 * Special **Unreal Engine** export (inspired by [Blend File Importer](https://www.fab.com/listings/5f84f927-88b0-44b1-8757-ac2caccab624))
 * Quick Global Search
+* If you like this try [Universal Transform Gizmo](https://extensions.blender.org/add-ons/universal-transform-gizmo/)
 
 ## 👁️ How does it look?
 
@@ -35,30 +36,32 @@ Start Blender ➡️ Edit ➡️ Preferences ... ➡️ Add-ons ➡️ Game Art 
 
 Take ONE simple prop all the way through (Model ➡️ UV ➡️ Texture in Substance ➡️ Import into UE). You'll hit every pipeline problem on something small and cheap to fix.
 
+There's no decent way to migrate a material between these softwares automatically.
+
 UE5 Mannequin Explained: https://www.youtube.com/watch?v=CgqYlF45fcM
 
 * 🟧 Blender
-  * **Modifiers:** Apply all modifiers. Object ➡️ Convert ➡️ Mesh
-  * **Transforms:** Apply all transforms. Object Mode ➡️ CTRL+A ➡️ All Transforms (Scale, at minimum)
+  * **Apply all modifiers:** Object ➡️ Convert ➡️ Mesh
+  * **Apply all transforms:**. Object Mode ➡️ CTRL+A ➡️ All Transforms
   * **Join all meshes:** Object Mode ➡️ CTRL+J
-  * **Origins:** Set pivot for Unreal. Put it where the object should "sit". (Bottom center for props.)
-  * **Normals:** Find invisible faces. Header ➡️ Overlays ➡️ Face Orientation. (Red faces will look broken or missing in Unreal.)
-  * **Materials:** Keep one material per texture set and rebuild the material in Unreal. (Blender material nodes do NOT transfer.)
-  * **UVs:** Every mesh needs to be unwrapped if you want textures on it.
-  * **Animations:**
+  * **Set pivot/origin for Unreal** Put it where the object should "sit". (Bottom center for props.)
+  * **Find invisible faces:** Header ➡️ Overlays ➡️ Face Orientation. (Red faces will look broken or missing in Unreal.)
+  * **Keep one material per texture set** so you can easily set it in Unreal. (Blender material nodes do NOT transfer.)
+  * **Every mesh must have UV's if you want textures on it**
+  * **Keep polycount reasonable, especially for animated characters. 1 million polygons = bad**
+  * **Animations:** 
     * Export animations seperately to update them without wiping out your model/material setup in Unreal.
     * Animations exported are from the NLE editor. Remember to push them down.
-    * Keep polycount reasonable, especially for animated characters. (No > 1 million poly assets, please)
-    * If you get animations shrinking, is because the size and/or scale isnt right.
-    * Root bone needs to be renamed from the default "**Armature**" otherwise import error saying the ref post is incorrect.
-  * **Paint Weight Optimise** Weight Paint Mode ➡️ Vertex Selection Mode ➡️ Select All ➡️ Weights ➡️ Limit Total. Don't go lower than 4. ([source](https://www.reddit.com/r/godot/comments/1sa7n7w/comment/odu9e9i/))
+    * If you get animations shrinking, is because the size and/or scale is not correct.
+    * Rename root bone from "**Armature**" Unreal will error: "ref post is incorrect". Can just add a period.
+  * **Optimise your weight painting:** Weight Paint Mode ➡️ Vertex Selection Mode ➡️ Select All ➡️ Weights ➡️ Limit Total. Don't go lower than 4. ([source](https://www.reddit.com/r/godot/comments/1sa7n7w/comment/odu9e9i/))
 * 🟩 Substance Painter
-  * **Export textures using the Unreal preset:** It will give you Base, Normal and ORM, AO.
-  * **Unwrap from Blender:** Turn auto-unwrapping OFF.
-    * You can technically use Substance Painter Auto Unwrap if you re-import the fbx into blender: Object Mode ➡️ Select Object ➡️ Link/Transfer Data ➡️ Copy UV Maps. 7-8 is quite bad. If you're getting slowdown go to 4.
+  * **Export textures using the Unreal preset:** It will give you Base, Normal and ORM. Can easily add Emissive.
+  * **Turn auto-unwrapping OFF** Always unwrap from Blender.
+    * Hassle to unwrap using Substance Painter: Re-import the fbx into blender: Object Mode ➡️ Select Object ➡️ Link/Transfer Data ➡️ Copy UV Maps. 7-8 is quite bad. If you're getting slowdown go to 4.
 * 🟦 Unreal
-  * **Import:** Content Drawer ➡️ New Folder ➡️ Import
-    * Choose your favorite master material on the Import screen. Avoids having to re-assign dozens of bad master materials.
-      * Something with Base, Normal and ORM texture slots is a great start (For Substance Textures).
-  * 🔰 Common Errors
-    * "Ref pose is incorrect" Your root bone is named "Armature" add a period or rename it.
+  * `Interchange.FeatureFlags.Import.FBX 0` Turn off interchange so you can re-import stuff.
+  * Content Drawer ➡️ Import
+    * Choose a master material (with base, normal, orm, etc.) when importing lots of assets.
+  * ⚠️ Troubleshooting
+    * "Ref pose is incorrect" Your root bone is named **"Armature"** add a period or rename it.

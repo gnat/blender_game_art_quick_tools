@@ -16,19 +16,26 @@ Adds often used features for Game Developers into the header bar. Tiny, zero dep
 
 ### Automatic: Install `.zip` directly.
 
-📥 [Download current main from Github](https://github.com/gnat/blender-game-art-quick-tools//archive/refs/heads/main.zip)
+📥 [Download current main from Github](https://github.com/gnat/blender_game_art_quick_tools/archive/refs/heads/main.zip)
 
 Start Blender ➡️ Edit ➡️ Preferences ... ➡️ Get Extensions ➡️ Install From Disk... ➡️ Choose the `.zip`
 
 Game Art Quick Tools will install and activate automatically. ✅
 
-### Manual: Extract manually into your addons folder.
+<img width="778" height="364" alt="install_good" src="https://github.com/user-attachments/assets/77e74313-edff-48cf-8968-7a4dcf5d8dc6" />
 
-📥 [Download current main from Github](https://github.com/gnat/blender-game-art-quick-tools//archive/refs/heads/main.zip)
 
-* Windows: `%APPDATA%\Blender Foundation\Blender\5.3\scripts\addons`
-* Linux: `~/.config/blender/5.3/scripts/addons/`
-* MacOS: `~/Library/Application Support/Blender/5.3/scripts/addons/`
+### Manual: Add to your extensions folder.
+
+📥 [Download current main from Github](https://github.com/gnat/blender_universal_transform_gizmo/archive/refs/heads/main.zip)
+
+Copy the contained `blender_game_art_quick_tools-main` to your extensions folder:
+
+* Windows: `%APPDATA%\Blender Foundation\Blender\5.3\extensions\user_default`
+* Linux: `~/.config/blender/5.3/extensions/user_default`
+* MacOS: `~/Library/Application Support/Blender/5.3/extensions/user_default`
+
+Rename from `blender_game_art_quick_tools-main` to `game_art_quick_tools`
 
 Start Blender ➡️ Edit ➡️ Preferences ... ➡️ Add-ons ➡️ Game Art Quick Tools ✅
 

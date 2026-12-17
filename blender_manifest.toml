@@ -1,0 +1,17 @@
+schema_version = "1.0.0"
+id = "game_art_quick_tools"
+version = "1.0.0"
+name = "Game Art Quick Tools"
+tagline = "Quick tools for game artists"
+maintainer = "Nathaniel Sabanski"
+website = "https://github.com/gnat/blender_game_art_quick_tools"
+type = "add-on"
+tags = ["3D View", "User Interface"]
+blender_version_min = "5.2.0"
+license = ["SPDX:Apache-2.0"]
+
+[permissions]
+files = "Write FBX exports and temporary Blender copies"
+
+[build]
+paths_exclude_pattern = [".*", "__pycache__/", "*.pyc", "*.zip", "tests/", "dist/", "*.blend", "*.blend1"]

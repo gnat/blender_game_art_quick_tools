@@ -72,8 +72,9 @@ class WM_OT_export_unreal_engine(bpy.types.Operator, ExportHelper):
 		('SELECTED_ONLY', "Selected Only", "Export selected objects only"),
 		('EVERYTHING', "Everything", "Export all objects")), default='VISIBLE_ONLY')
 	combine_child_meshes: bpy.props.BoolProperty(name="Combine Child Meshes", description="Join visible mesh children into their parent mesh", default=False)
-	unpack: bpy.props.BoolProperty(name="Unpacked FBX", description="Do not embed textures inside FBX", default=False)
-	fix_materials: bpy.props.BoolProperty(name="Fix Roughness and Metallic", description="Blender to Unreal material fix.", default=True)
+	unpack: bpy.props.BoolProperty(name="Do not embed textures inside FBX", description="Do not embed textures inside FBX", default=False)
+	fix_materials: bpy.props.BoolProperty(name="Fix Roughness and Metallic", description="Blender to Unreal material fix.", default=False)
+	export_def_bones: bpy.props.BoolProperty(name="Only export joints that deform", description="Only export bones that deform the mesh", default=False)
 
 	# Material helpers for Unreal Engine
 	def find_bsdf_node(self, mat):
@@ -140,7 +141,9 @@ class WM_OT_export_unreal_engine(bpy.types.Operator, ExportHelper):
 		column.prop(self, "combine_child_meshes")
 		column.prop(self, "unpack")
 		column.prop(self, "fix_materials")
-		layout.label(text="UNDO changes after export.", icon='INFO')
+		layout.prop(self, "export_def_bones")
+		if column.enabled and (self.set_object_pivot or self.combine_child_meshes or self.fix_materials):
+			layout.label(text="UNDO changes after export.", icon='INFO')
 
 	def execute(self, context):
 		if context.object and context.object.mode != 'OBJECT':
@@ -181,7 +184,7 @@ class WM_OT_export_unreal_engine(bpy.types.Operator, ExportHelper):
 				bake_anim_use_nla_strips=True,
 				bake_anim_use_all_actions=True,
 				add_leaf_bones=False,
-				use_armature_deform_only=False,
+				use_armature_deform_only=self.export_def_bones,
 				path_mode='COPY' if self.unpack else 'AUTO',
 				embed_textures=self.unpack)
 		except (RuntimeError, OSError) as error:
@@ -222,4 +225,3 @@ def unregister():
 
 if __name__ == "__main__":
 	register()
-

@@ -66,7 +66,7 @@ UE5 Mannequin Explained: https://www.youtube.com/watch?v=CgqYlF45fcM
   * Import from Blender
     * **Turn auto-unwrapping OFF in Substance.** Always unwrap from Blender!
       * 🟡 Why? Exporting Substance UV's back to Blender is a hassle.
-        * If you must: Re-import the fbx into blender: Object Mode ➡️ Select Object ➡️ Link/Transfer Data ➡️ Copy UV Maps. 7-8 is quite bad. If you're getting slowdown go to 4.
+        * If you must: Re-import the fbx into blender: Object Mode ➡️ Select Object ➡️ Link/Transfer Data ➡️ Copy UV Maps.
   * Export to Blender
     * **Preset: Unreal Engine**
       * 🟢 Natively imports into Unreal. Makes ORM (AO, Roughness, Metallic), Normal Map is Direct X format.

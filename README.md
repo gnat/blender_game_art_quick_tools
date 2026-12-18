@@ -5,8 +5,9 @@ Adds often used features for Game Developers into the header bar. Tiny, zero dep
 * Quick switch viewpoints. Switch orientations more intuitively (inspired by [Blender for Artists](https://www.bforartists.de/)).
 * Quick Import / Export
 * Special **Unreal Engine** export (inspired by [Blend File Importer](https://www.fab.com/listings/5f84f927-88b0-44b1-8757-ac2caccab624))
+* Special **Substance Painter** import (specifically for Unreal Preset in Blender).
 * Quick Global Search
-* If you like this try [Universal Transform Gizmo](https://extensions.blender.org/add-ons/universal-transform-gizmo/)
+* If you like this extension, try [Universal Transform Gizmo](https://extensions.blender.org/add-ons/universal-transform-gizmo/)
 
 ## 👁️ How does it look?
 

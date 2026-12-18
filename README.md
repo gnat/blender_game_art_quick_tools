@@ -47,21 +47,6 @@ There's no decent way to migrate a material between these softwares automaticall
 
 UE5 Mannequin Explained: https://www.youtube.com/watch?v=CgqYlF45fcM
 
-* 🟧 Blender
-  * **Apply all modifiers:** Object ➡️ Convert ➡️ Mesh
-  * **Apply all transforms:**. Object Mode ➡️ CTRL+A ➡️ All Transforms
-  * **Join all meshes:** Object Mode ➡️ CTRL+J
-  * **Set pivot/origin for Unreal** Put it where the object should "sit". (Bottom center for props.)
-  * **Find invisible faces:** Header ➡️ Overlays ➡️ Face Orientation. (Red faces will look broken or missing in Unreal.)
-  * **Keep one material per texture set** so you can easily set it in Unreal. (Blender material nodes do NOT transfer.)
-  * **Every mesh must have UV's if you want textures on it**
-  * **Keep polycount reasonable, especially for animated characters. 1 million polygons = bad**
-  * **Animations:** 
-    * Export animations seperately to update them without wiping out your model/material setup in Unreal.
-    * Animations exported are from the NLE editor. Remember to push them down.
-    * If you get animations shrinking, is because the size and/or scale is not correct.
-    * Rename root bone from "**Armature**" Unreal will error: "ref post is incorrect". Can just add a period.
-  * **Optimise your weight painting:** Weight Paint Mode ➡️ Vertex Selection Mode ➡️ Select All ➡️ Weights ➡️ Limit Total. Don't go lower than 4. ([source](https://www.reddit.com/r/godot/comments/1sa7n7w/comment/odu9e9i/))
 * 🟩 Substance Painter
   * Import from Blender
     * **Turn auto-unwrapping OFF in Substance.** Always unwrap from Blender!
@@ -75,9 +60,27 @@ UE5 Mannequin Explained: https://www.youtube.com/watch?v=CgqYlF45fcM
       * Native, from Shader node editor: CTRL + SHIFT + T .. select textures.
       * [Substance Texture Importer](https://extensions.blender.org/add-ons/substance-textures-importer/) also works.
       * 🟡 No default Blender shader has AO. Needs custom shader to support AO if you want it.
+* 🟧 Blender
+  * Export to Unreal
+    * **Set pivot/origin:** Put it where the object should "sit". (Bottom center for props.)
+    * **Apply all modifiers:** Object ➡️ Convert ➡️ Mesh
+    * **Apply all transforms:**. Object Mode ➡️ CTRL+A ➡️ All Transforms
+    * **Join all meshes:** Object Mode ➡️ CTRL+J
+    * **1 material per texture set:** Keep it simple. Blender material nodes do NOT transfer to Unreal.
+    * **Find invisible faces:** Header ➡️ Overlays ➡️ Face Orientation. (Red faces will look broken or missing in Unreal.)
+    * **Animation:** 
+      * Unreal only uses Blender NLE Editor animations. Remember to push them down.
+      * Export animation seperately.
+        * Why? Lets you update animation without deleting your Unreal model setup and material setup.
+      * ⚠️ Troubleshooting
+        * Animations shrinking? Your size and/or scale is not correct.
+        * Unreal Error: "Ref post is incorrect". Rename root bone from "**Armature**" (can just add a period).
+    * **Optimise your weight painting:** Weight Paint Mode ➡️ Vertex Selection Mode ➡️ Select All ➡️ Weights ➡️ Limit Total. Don't go lower than 4. ([source](https://www.reddit.com/r/godot/comments/1sa7n7w/comment/odu9e9i/))
+    * **1 million polygons = bad. Especially for skeletal meshes. Keep count reasonable**
 * 🟦 Unreal
-  * `Interchange.FeatureFlags.Import.FBX 0` Turn off interchange so you can re-import stuff.
-  * Content Drawer ➡️ Import
-    * Choose a master material (with base, normal, orm, etc.) when importing lots of assets.
-  * ⚠️ Troubleshooting
-    * "Ref pose is incorrect" Your root bone is named **"Armature"** add a period or rename it.
+  * Import from Blender 
+    * `Interchange.FeatureFlags.Import.FBX 0` Turn off interchange so you can re-import stuff.
+    * Content Drawer ➡️ Import
+      * Choose a master material (with base, normal, orm, etc.) when importing lots of assets.
+    * ⚠️ Troubleshooting
+      * Unreal Error: "Ref post is incorrect". Rename root bone from "**Armature**" (can just add a period).

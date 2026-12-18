@@ -49,7 +49,7 @@ UE5 Mannequin Explained: https://www.youtube.com/watch?v=CgqYlF45fcM
 
 * 🟩 Substance Painter
   * Import from Blender
-    * **Turn auto-unwrapping OFF in Substance.** Always unwrap from Blender!
+    * **Turn auto-unwrapping OFF in Substance. Unwrap in Blender.**
       * 🟡 Why? Exporting Substance UV's back to Blender is a hassle.
         * If you must: Re-import the fbx into blender: Object Mode ➡️ Select Object ➡️ Link/Transfer Data ➡️ Copy UV Maps.
   * Export to Blender
@@ -69,14 +69,13 @@ UE5 Mannequin Explained: https://www.youtube.com/watch?v=CgqYlF45fcM
     * **1 material per texture set:** Keep it simple. Blender material nodes do NOT transfer to Unreal.
     * **Find invisible faces:** Header ➡️ Overlays ➡️ Face Orientation. (Red faces will look broken or missing in Unreal.)
     * **Animation:** 
-      * Unreal only uses Blender NLE Editor animations. Remember to push them down.
-      * Export animation seperately.
-        * Why? Lets you update animation without deleting your Unreal model setup and material setup.
+      * **Unreal only sees Blender NLE Editor animations:**  Remember to push them down.
+      * **Export animation seperately. Why?** Lets you update animation without deleting your Unreal model setup and material setup.
+      * **Optimise poly count. Why?** High poly count animation is very slow. Stay under 1 million.
+      * **Optimise weight painting. How?** Weight Paint Mode ➡️ Vertex Selection Mode ➡️ Select All ➡️ Weights ➡️ Limit Total. Don't go lower than 4. ([source](https://www.reddit.com/r/godot/comments/1sa7n7w/comment/odu9e9i/))
       * ⚠️ Troubleshooting
         * Animations shrinking? Your size and/or scale is not correct.
-        * Unreal Error: "Ref post is incorrect". Rename root bone from "**Armature**" (can just add a period).
-    * **Optimise your weight painting:** Weight Paint Mode ➡️ Vertex Selection Mode ➡️ Select All ➡️ Weights ➡️ Limit Total. Don't go lower than 4. ([source](https://www.reddit.com/r/godot/comments/1sa7n7w/comment/odu9e9i/))
-    * **1 million polygons = bad. Especially for skeletal meshes. Keep count reasonable**
+        * Unreal Error: "Ref post is incorrect". Rename root bone from "**Armature**" (can just add a period).    
 * 🟦 Unreal
   * Import from Blender 
     * `Interchange.FeatureFlags.Import.FBX 0` Turn off interchange so you can re-import stuff.

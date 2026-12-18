@@ -63,9 +63,18 @@ UE5 Mannequin Explained: https://www.youtube.com/watch?v=CgqYlF45fcM
     * Rename root bone from "**Armature**" Unreal will error: "ref post is incorrect". Can just add a period.
   * **Optimise your weight painting:** Weight Paint Mode ➡️ Vertex Selection Mode ➡️ Select All ➡️ Weights ➡️ Limit Total. Don't go lower than 4. ([source](https://www.reddit.com/r/godot/comments/1sa7n7w/comment/odu9e9i/))
 * 🟩 Substance Painter
-  * **Export textures using the Unreal preset:** It will give you Base, Normal and ORM. Can easily add Emissive.
-  * **Turn auto-unwrapping OFF** Always unwrap from Blender.
-    * Hassle to unwrap using Substance Painter: Re-import the fbx into blender: Object Mode ➡️ Select Object ➡️ Link/Transfer Data ➡️ Copy UV Maps. 7-8 is quite bad. If you're getting slowdown go to 4.
+  * Import from Blender
+    * **Turn auto-unwrapping OFF in Substance.** Always unwrap from Blender!
+      * 🟡 Why? Exporting Substance UV's back to Blender is a hassle.
+        * If you must: Re-import the fbx into blender: Object Mode ➡️ Select Object ➡️ Link/Transfer Data ➡️ Copy UV Maps. 7-8 is quite bad. If you're getting slowdown go to 4.
+  * Export to Blender
+    * **Preset: Unreal Engine**
+      * 🟢 Natively imports into Unreal. Makes ORM (AO, Roughness, Metallic), Normal Map is Direct X format.
+      * 🟡 Blender requires custom shader to use ORM, Normal Map in Direct X format.
+    * **Preset: Blender**
+      * Native, from Shader node editor: CTRL + SHIFT + T .. select textures.
+      * [Substance Texture Importer](https://extensions.blender.org/add-ons/substance-textures-importer/) also works.
+      * 🟡 No default Blender shader has AO. Needs custom shader to support AO if you want it.
 * 🟦 Unreal
   * `Interchange.FeatureFlags.Import.FBX 0` Turn off interchange so you can re-import stuff.
   * Content Drawer ➡️ Import
